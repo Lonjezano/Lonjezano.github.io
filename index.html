@@ -1,1127 +1,297 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="google-site-verification"
-      content="XMXabySyaIy33_clDTHJVScO_gy1zyclNpB5OYCJHXA"
-    />
-    <title>Lonjezo Chingayipe, Software Engineer</title>
-    <meta name="author" content="Lonjezo Chingayipe" />
-    <meta
-      name="description"
-      content="Software engineer with 5+ years building enterprise systems in health sciences and education. Based in Blantyre, Malawi."
-    />
-    <link rel="icon" type="image/png" href="favicon.png" sizes="32x32" />
-    <link rel="stylesheet" href="styles.css" />
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.11/dist/cdn.min.js"
-    ></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
-    <style>
-      /* ── Reset ── */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="XMXabySyaIy33_clDTHJVScO_gy1zyclNpB5OYCJHXA">
+<title>Lonjezo Chingayipe, Software Engineer</title>
+<meta name="author" content="Lonjezo Chingayipe">
+<meta name="description" content="I build the systems that replace the forms, the email threads and the spreadsheet nobody trusts. Approvals, records and sign-in. Based in Blantyre, Malawi.">
+<meta name="theme-color" content="#C94B3A">
+<link rel="canonical" href="https://lonjezano.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lonjezo Chingayipe">
+<meta property="og:title" content="Lonjezo Chingayipe, Software Engineer">
+<meta property="og:description" content="I build the systems that replace the forms, the email threads and the spreadsheet nobody trusts. Approvals, records and sign-in. Based in Blantyre, Malawi.">
+<meta property="og:url" content="https://lonjezano.github.io/">
+<meta property="og:image" content="https://lonjezano.github.io/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I make slow approvals move. Lonjezo Chingayipe, software engineer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=172f9b76">
+<script>
+(() => {
+  const project = (url) => (/\/work\/(\w+)/.exec(url || '') || [])[1];
+  const title = (id) => id && document.querySelector('[data-t="' + id + '"]');
+  const name = (el, transition) => {
+    const heading = document.querySelector('[data-case] h1');
+    if (heading) heading.style.viewTransitionName = 'none';
+    el.style.viewTransitionName = 'ttl';
+    transition.finished.catch(() => {}).then(() => {
+      el.style.viewTransitionName = '';
+      if (heading) heading.style.viewTransitionName = '';
+    });
+  };
+  addEventListener('pageswap', (e) => {
+    const el = e.viewTransition && e.activation && title(project(e.activation.entry.url));
+    if (el) name(el, e.viewTransition);
+  });
+  addEventListener('pagereveal', (e) => {
+    const from = e.viewTransition && self.navigation && navigation.activation && navigation.activation.from;
+    const el = from && !document.querySelector('[data-case]') && title(project(from.url));
+    if (el) name(el, e.viewTransition);
+  });
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lonjezo Chingayipe","url":"https://lonjezano.github.io/","jobTitle":"Software engineer","email":"mailto:chingalonje@gmail.com","worksFor":{"@type":"CollegeOrUniversity","name":"Kamuzu University of Health Sciences"},"address":{"@type":"PostalAddress","addressLocality":"Blantyre","addressCountry":"MW"},"sameAs":["https://www.linkedin.com/in/lonjezano","https://github.com/Lonjezano"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" data-home>
 
-      /* ── CSS custom properties, used throughout via var() so kept here ── */
-      :root {
-        --bg: #f5f3ef;
-        --surface: #ece9e3;
-        --card: #ffffff;
-        --border: #ddd9d0;
-        --muted: #a09890;
-        --subtle: #6b6460;
-        --text: #1a1614;
-        --coral: #c94b3a;
-        --coral-light: #e06858;
-        --coral-dim: #8b3328;
-        --coral-tint: #c94b3a12;
-      }
-
-      html {
-        background: var(--bg);
-        color: var(--text);
-      }
-      body {
-        font-family: "DM Sans", sans-serif;
-        background: var(--bg);
-      }
-
-      /* ── Scrollbar ── */
-      ::-webkit-scrollbar {
-        width: 3px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--bg);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--coral);
-      }
-      ::selection {
-        background: var(--coral-tint);
-        color: var(--coral);
-      }
-
-      /* ── Reveal animations ── */
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(24px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      @keyframes slideIn {
-        from {
-          opacity: 0;
-          transform: translateX(-20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
-      }
-      .reveal {
-        opacity: 0;
-      }
-      .reveal.show {
-        animation: fadeUp 0.65s ease forwards;
-      }
-      .reveal-slide {
-        opacity: 0;
-      }
-      .reveal-slide.show {
-        animation: slideIn 0.6s ease forwards;
-      }
-      .delay-100 {
-        animation-delay: 0.1s;
-      }
-      .delay-200 {
-        animation-delay: 0.2s;
-      }
-      .delay-300 {
-        animation-delay: 0.3s;
-      }
-      .delay-400 {
-        animation-delay: 0.4s;
-      }
-      .delay-500 {
-        animation-delay: 0.5s;
-      }
-      .delay-600 {
-        animation-delay: 0.6s;
-      }
-
-      /* ── Nav dot, CSS var + rotate can't be done purely in Tailwind ── */
-      .nav-dot {
-        width: 8px;
-        height: 8px;
-        background: var(--border);
-        border-radius: 0;
-        transition: all 0.3s;
-      }
-      .nav-dot.active {
-        background: var(--coral);
-        transform: rotate(45deg);
-      }
-
-      /* ── Accent elements that reference CSS vars ── */
-      .section-num {
-        font-family: "DM Mono", monospace;
-        font-size: 0.7rem;
-        color: var(--coral);
-        letter-spacing: 0.2em;
-      }
-      .accent-hr {
-        border: none;
-        height: 2px;
-        background: var(--coral);
-        width: 3rem;
-        margin: 0;
-      }
-      .fancy-hr {
-        border: none;
-        height: 1px;
-        background: var(--border);
-        margin: 0;
-      }
-
-      /* ── Skill tag, pseudo-class hover with CSS vars ── */
-      .skill-tag {
-        border: 1px solid var(--border);
-        color: var(--subtle);
-        font-family: "DM Mono", monospace;
-        font-size: 0.7rem;
-        padding: 0.3rem 0.8rem;
-        transition: all 0.2s;
-        cursor: default;
-        background: transparent;
-      }
-      .skill-tag:hover {
-        background: var(--coral-tint);
-        border-color: var(--coral);
-        color: var(--coral);
-      }
-
-      /* ── Card, box-shadow and hover transform can't be done with vanilla Tailwind v4 here ── */
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        padding: 1.75rem;
-        transition: all 0.3s;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-      }
-      .card:hover {
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-        transform: translateY(-2px);
-        border-color: var(--coral);
-      }
-
-      /* ── Contact row ── */
-      .contact-row {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        border: 1px solid var(--border);
-        padding: 1.25rem 1.5rem;
-        transition: all 0.2s;
-        text-decoration: none;
-        background: var(--card);
-      }
-      .contact-row:hover {
-        border-color: var(--coral);
-        box-shadow: 0 4px 16px rgba(201, 75, 58, 0.1);
-      }
-
-      /* ── Buttons ── */
-      .btn-primary {
-        background: var(--coral);
-        color: white;
-        font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        padding: 0.75rem 1.75rem;
-        cursor: pointer;
-        transition: all 0.2s;
-        border: none;
-        letter-spacing: 0.05em;
-      }
-      .btn-primary:hover {
-        background: var(--coral-light);
-        box-shadow: 0 4px 16px rgba(201, 75, 58, 0.3);
-      }
-      .btn-secondary {
-        background: transparent;
-        border: 1px solid var(--border);
-        color: var(--subtle);
-        font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        padding: 0.75rem 1.75rem;
-        transition: all 0.2s;
-        letter-spacing: 0.05em;
-      }
-      .btn-secondary:hover {
-        border-color: var(--coral);
-        color: var(--text);
-      }
-
-      /* ── Timeline ── */
-      .timeline-dot {
-        position: absolute;
-        left: -1.55rem;
-        top: 0.6rem;
-        width: 1rem;
-        height: 1rem;
-      }
-      .timeline-line {
-        position: absolute;
-        left: -1.1rem;
-        top: 1.4rem;
-        bottom: -1.5rem;
-        width: 1px;
-        background: var(--border);
-      }
-      .timeline-item:last-child .timeline-line {
-        display: none;
-      }
-
-      /* ── Responsive: hide side nav on mobile ── */
-      @media (max-width: 768px) {
-        .fixed-nav {
-          display: none;
-        }
-      }
-    </style>
-  </head>
-
-  <body x-data="portfolio()">
-    <!-- ══ SIDE NAV ══ -->
-    <nav
-      class="fixed-nav fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3"
-    >
-      <template x-for="(section,i) in sections" :key="i">
-        <button
-          @click="scrollTo(section.id)"
-          :title="section.label"
-          class="nav-dot transition-all duration-300"
-          :class="{'active': activeSection === section.id}"
-        ></button>
-      </template>
-    </nav>
-
-    <!-- ══ TOP NAV ══ -->
-    <header
-      class="fixed top-0 left-0 right-0 z-40 border-b backdrop-blur-sm"
-      style="border-color: var(--border); background: rgba(245, 243, 239, 0.92)"
-    >
-      <div
-        class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
-      >
-        <span class="font-serif text-lg italic" style="color: var(--coral)"
-          >L.C.</span
-        >
-        <div class="hidden md:flex items-center gap-8">
-          <template x-for="section in sections" :key="section.id">
-            <button
-              @click="scrollTo(section.id)"
-              class="font-mono text-xs tracking-widest uppercase transition-colors"
-              style="color: var(--muted)"
-              x-text="section.label"
-            ></button>
-          </template>
-        </div>
-        <a href="mailto:chingalonje@gmail.com" class="btn-primary">Hire Me</a>
+<div class="hero">
+<header class="w top">
+  <a class="me" href="#main">Lonjezo Chingayipe</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#how">How I work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Write to me</a></li>
+    </ul>
+  </nav>
+</header>
+  <div class="w">
+    <h1>I make slow approvals move.</h1>
+    <div class="hg">
+      <div>
+        <p class="ld">I am Lonjezo Chingayipe, a software engineer. I build the systems that replace the forms, the email threads and the spreadsheet nobody trusts.</p>
+        <div class="act"><a class="btn k" href="#contact">Tell me what is stuck</a><a href="#work">See the work</a></div>
+        <a class="pf" href="https://admissions.kuhes.ac.mw/">
+          <img src="assets/img/admissions-1100.webp" srcset="assets/img/admissions-640.webp 640w, assets/img/admissions-1100.webp 1100w" sizes="(max-width: 620px) 92vw, 300px" width="1100" height="688" alt="">
+          <span><b>Online admissions, live now</b>A university takes its applications here. I rebuilt the system in 2026.<u>Open the site</u></span>
+        </a>
       </div>
-    </header>
-
-    <!-- ══ HERO ══ -->
-    <section
-      id="hero"
-      class="relative min-h-screen flex items-center pt-16 overflow-hidden"
-    >
-      <!-- Decorative large glyph, font-size:32rem not in Tailwind scale, must stay -->
-      <div
-        class="absolute right-0 top-0 pointer-events-none select-none hidden lg:block font-serif font-black leading-none opacity-40"
-        style="
-          font-size: 32rem;
-          color: var(--border);
-          transform: translateX(20%);
-        "
-      >
-        &lt;/&gt;
+      <div class="stg">
+        <script>if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.currentScript.parentNode.classList.add('ms0');</script>
+        <div class="sw" role="group" aria-label="Show the work before or after"><button type="button" aria-pressed="false">Before</button><button type="button" aria-pressed="true">After</button></div>
+        
+<div class="dm q" data-demo="queue">
+<div class="dm-h"><b>Waiting for you</b><span class="ct" aria-live="polite">4 requests</span></div>
+<ul>
+<li style="--bg:#FFFFFF;--fg:#1A1614;--x:-13%;--yy:-34px;--r:-7deg;--i:0" data-to="Finance">
+<div class="ro">
+<div><b>Toner for the print room</b><span>Procurement, waiting 9 days</span></div><button type="button" class="bt">Approve</button></div>
+<div class="fl" aria-hidden="true"><span>You</span><i><u></u></i><span>Finance</span></div><span class="o" aria-hidden="true">Toner form, page 2 of 3</span></li>
+<li style="--bg:#1A1614;--fg:#F5F3EF;--x:8%;--yy:-14px;--r:5deg;--i:1" data-to="Transport">
+<div class="ro">
+<div><b>Field visit, two people</b><span>Travel, waiting 6 days</span></div><button type="button" class="bt">Approve</button></div>
+<div class="fl" aria-hidden="true"><span>You</span><i><u></u></i><span>Transport</span></div><span class="o" aria-hidden="true">RE: RE: RE: any update?</span></li>
+<li style="--bg:#DDD9D0;--fg:#1A1614;--x:-19%;--yy:6px;--r:-4deg;--i:2" data-to="Finance" data-block="1">
+<div class="ro">
+<div><b>Laboratory gloves</b><span>Procurement, waiting 4 days</span><em class="why">Attach a quotation first</em></div><button type="button" class="bt">Attach</button></div>
+<div class="fl" aria-hidden="true"><span>You</span><i><u></u></i><span>Finance</span></div><span class="o" aria-hidden="true">quote_final_v3 (2).pdf</span></li>
+<li style="--bg:#8B3328;--fg:#FFFFFF;--x:7%;--yy:4px;--r:5deg;--i:3" data-to="Finance">
+<div class="ro">
+<div><b>Guest lecture, 6 hours</b><span>Claim, waiting 1 day</span></div><button type="button" class="bt">Approve</button></div>
+<div class="fl" aria-hidden="true"><span>You</span><i><u></u></i><span>Finance</span></div><span class="o" aria-hidden="true">3 missed calls from finance</span></li></ul>
+<div class="dn" hidden>
+<p>Nothing is waiting for you.</p><button type="button" class="bt rs">Start again</button></div></div>
+        <p class="cap">Try it. This is a small demonstration of an approval queue I designed, with made-up requests.</p>
       </div>
+    </div>
+  </div>
+</div>
 
-      <div class="max-w-6xl mx-auto px-6 w-full py-24 relative z-10">
-        <div class="reveal mb-4">
-          <span
-            class="font-mono text-xs tracking-[.3em] uppercase border rounded-full px-3 py-1"
-            style="color: var(--coral); border-color: var(--coral)"
-            >Software Engineer</span
-          >
-        </div>
+<section class="w">
+  <h2 class="hd">What people need me for</h2>
+  <ul class="need">
+    <li><h3>Approvals that get stuck</h3><div><p>Requests with rules, limits and several people to pass. I build the workflow, the reminders and the record.</p><p class="lk"><a href="work/finance.html">Finance approvals</a><a href="work/documents.html">Document approvals</a><a href="work/grants.html">Grant tracking</a></p></div></li>
+    <li><h3>An old system nobody wants to touch</h3><div><p>I read it, write down what it really does, and rebuild it in phases while people keep working.</p><p class="lk"><a href="work/finance.html">Finance approvals</a><a href="work/admissions.html">Online admissions</a></p></div></li>
+    <li><h3>A password for every tool</h3><div><p>One account across your applications, with access you can see and take away.</p><p class="lk"><a href="work/sso.html">Single sign-on</a></p></div></li>
+    <li><h3>Paper and spreadsheets</h3><div><p>Applications, certificates, events and records, moved to a system that works on a phone.</p><p class="lk"><a href="work/admissions.html">Online admissions</a><a href="work/verification.html">Certificate checks</a><a href="work/rdc.html">Research conference</a></p></div></li>
+  </ul>
+</section>
 
-        <!-- clamp() font-size has no Tailwind equivalent, must stay in style -->
-        <h1
-          class="font-serif font-black leading-none mb-8 reveal delay-100"
-          style="font-size: clamp(3rem, 9vw, 7rem); color: var(--text)"
-        >
-          Lonjezo<br />
-          <em style="color: var(--coral)">Chingayipe</em>
-        </h1>
+<div class="w sec" id="work">
+  <article class="lead">
+    <h3><a href="work/admissions.html" data-t="admissions">From online application to offer letter</a></h3>
+    <div>
+<p class="be"><span class="lb">Before</span>Applying to the university was a paper process.</p>
+<p class="af"><span class="lb">After</span>Applicants apply online. Staff review, interview, select and send offers in the same place. I rebuilt it on my own in 2026.</p>
+      <div class="act2"><a class="btn" href="https://admissions.kuhes.ac.mw/">Visit the live site</a><a href="work/admissions.html" aria-label="Read the case: From online application to offer letter">Read the case</a></div>
+    </div>
+  </article>
+  <div class="show">
+    <a class="dev" href="https://admissions.kuhes.ac.mw/" aria-label="Visit the online admissions site">
+      <img class="wd" loading="lazy" src="assets/img/admissions-1100.webp" srcset="assets/img/admissions-640.webp 640w, assets/img/admissions-1100.webp 1100w" sizes="(max-width: 960px) 85vw, 620px" width="1100" height="688" alt="The online admissions site on a laptop">
+      <img class="ph" src="assets/img/admissions-phone-420.webp" width="420" height="909" alt="The online admissions site on a phone" loading="lazy">
+    </a>
+    <div>
+<div class="dm of" data-demo="offer">
+<div class="dm-h"><b>Application 0417, Nursing</b><span class="ct" aria-live="polite">Step 1 of 5</span></div>
+<ol>
+<li class="now"><i aria-hidden="true"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></i><b>Review</b><span>Documents complete</span></li>
+<li><i aria-hidden="true"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></i><b>Shortlist</b><span>Added</span></li>
+<li><i aria-hidden="true"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></i><b>Interview</b><span>Score recorded</span></li>
+<li><i aria-hidden="true"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></i><b>Decision</b><span>Accepted</span></li>
+<li><i aria-hidden="true"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" pathLength="1"/></svg></i><b>Offer letter</b><span>Sent once</span></li></ol>
+<div class="ot">
+<div class="lt" aria-hidden="true"><b>Offer of a place</b><u></u><u></u><u></u></div></div>
+<div class="ac"><button type="button" class="bt nx1">Pass the review</button></div>
+<p class="ms" aria-live="polite">Take one applicant from review to an offer.</p></div>
+      <p class="cap">A small demonstration with simplified steps and made-up data.</p>
+    </div>
+  </div>
+  <article class="lead two">
+    <h3><a href="work/finance.html" data-t="finance">Rebuilding a finance approval system while people use it</a></h3>
+    <div>
+<p class="be"><span class="lb">Before</span>Approvers had to look in several places for the work waiting for them.</p>
+<p class="af"><span class="lb">After</span>My redesign gives them one list that shows what is waiting and what is missing. The queue at the top of this page shows the idea.</p>
+      <a class="btn" href="work/finance.html" aria-label="Read the case: Rebuilding a finance approval system while people use it">Read the case</a>
+    </div>
+  </article>
+  
+<article class="pa" style="--c:#ECE9E3;--c2:#DDD9D0">
+  <div class="tx">
+    <h3><a href="work/documents.html" data-t="documents">An approval engine that knows when someone should step aside</a></h3>
+<p class="be"><span class="lb">Before</span>People had to trust which version was approved, and by whom.</p>
+<p class="af"><span class="lb">After</span>The engine passes over anyone who worked on the document, and it keeps what each approver saw. It is in development.</p>
+    <p class="meta">Lead developer, 2026</p>
+    <a class="go" href="work/documents.html" aria-label="Read the case: An approval engine that knows when someone should step aside">Read the case</a>
+  </div>
+  <div class="ex">
+<div class="dm cf" data-demo="conflict">
+<div class="dm-h"><b>Who worked on this document?</b></div>
+<div class="sg" role="group" aria-label="Who worked on this document?"><button type="button" aria-pressed="true" data-v="0">Someone else</button><button type="button" aria-pressed="false" data-v="1">The manager</button><button type="button" aria-pressed="false" data-v="2">The director</button></div>
+<div class="tk" aria-hidden="true"><i class="ln"></i><span class="nd"><i></i>Team</span><span class="nd"><i></i>Manager</span><span class="nd"><i></i>Director</span><span class="nd"><i></i>Board</span><u class="to"></u></div>
+<ol class="lg" aria-live="polite">
+<li><b>Manager</b> Approved</li>
+<li><b>Director</b> Approved</li>
+<li><b>Board</b> Approved and kept as version 1</li></ol></div>
+    <p class="cap">A small demonstration with made-up data.</p>
+  </div>
+</article>
+<article class="pa r" style="--c:#C94B3A;--t:#fff;--m:#fff;--a:#fff;--n:#F5F3EF;--c2:#8B3328;--k:#fff">
+  <div class="tx">
+    <h3><a href="work/sso.html" data-t="sso">One sign-in for many applications</a></h3>
+<p class="be"><span class="lb">Before</span>Each application had its own way to sign in, and access was managed one system at a time.</p>
+<p class="af"><span class="lb">After</span>One account, and one place to manage access.</p>
+    <p class="meta">Lead developer, 2025 to now</p>
+    <a class="go" href="work/sso.html" aria-label="Read the case: One sign-in for many applications">Read the case</a>
+  </div>
+  <div class="ex">
+<div class="dm si" data-demo="signin">
+<div class="dm-h"><b>One account, three applications</b><span class="ct" aria-live="polite">Signed out</span></div>
+<div class="ap"><button type="button" data-ok="1"><b>Finance</b><span class="stt">Open</span><i class="br" aria-hidden="true"></i></button><button type="button" data-ok="1"><b>Projects</b><span class="stt">Open</span><i class="br" aria-hidden="true"></i></button><button type="button" data-ok="0"><b>Reports</b><span class="stt">Open</span><i class="br" aria-hidden="true"></i></button></div>
+<p class="ms" aria-live="polite">Open an application. You will be asked to sign in once.</p><button type="button" class="bt rs" hidden>Sign out everywhere</button></div>
+    <p class="cap">A small demonstration with made-up data.</p>
+  </div>
+</article>
+<article class="pa" style="--c:#fff;--n:#ECE9E3;--c2:#E06858">
+  <div class="tx">
+    <h3><a href="work/grants.html" data-t="grants">Changing a process while work is moving through it</a></h3>
+<p class="be"><span class="lb">Before</span>The review steps change while grants are still moving through them.</p>
+<p class="af"><span class="lb">After</span>Each grant finishes on the version it started with. New grants take the new steps.</p>
+    <p class="meta">Lead developer, in a small team, 2025 to now</p>
+    <a class="go" href="work/grants.html" aria-label="Read the case: Changing a process while work is moving through it">Read the case</a>
+  </div>
+  <div class="ex">
+<div class="dm vs" data-demo="version">
+<div class="dm-h"><b>Grants in progress</b><span class="ct" aria-live="polite">Process version 1</span></div>
+<ul>
+<li><b>Malaria survey</b><span>Version 1</span>
+<div class="sp" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div></li>
+<li><b>Nursing outreach</b><span>Version 1</span>
+<div class="sp" role="img" aria-label="Step 2 of 3"><i class="on"></i><i class="on"></i><i></i></div></li></ul>
+<div class="ac"><button type="button" class="bt ch">Add a legal review</button><button type="button" class="bt nw">Start a new grant</button></div>
+<p class="ms" aria-live="polite">Change the process and see who it affects.</p></div>
+    <p class="cap">A small demonstration with made-up data.</p>
+  </div>
+</article>
+<article class="pa r" style="--c:#1A1614;--t:#F5F3EF;--m:#DDD9D0;--a:#E06858;--n:#F5F3EF;--c2:#C94B3A;--k:#fff">
+  <div class="tx">
+    <h3><a href="work/verification.html" data-t="verification">Certificates that anyone can check</a></h3>
+<p class="be"><span class="lb">Before</span>A certificate gets corrected, reprinted or withdrawn. The paper in your hand does not know.</p>
+<p class="af"><span class="lb">After</span>A public check gives the current answer: valid, replaced, revoked or not found.</p>
+    <p class="meta">Sole developer, 2024 to now</p>
+    <a class="go" href="work/verification.html" aria-label="Read the case: Certificates that anyone can check">Read the case</a>
+  </div>
+  <div class="ex">
+<div class="dm ce" data-demo="cert">
+<div class="dm-h"><b>Check a certificate</b></div>
+<form><label for="cn-6">Certificate number</label>
+<div class="fr"><input id="cn-6" inputmode="numeric" autocomplete="off" value="1000412"><button type="submit" class="bt">Check</button></div></form>
+<div class="sm"><span>Try</span><button type="button">1000412</button><button type="button">1000388</button><button type="button">1000275</button><button type="button">1000999</button></div>
+<div class="rs-c" aria-live="polite" data-s="idle">
+<p><b>Ready to check</b><span>Four numbers, four different answers.</span></p></div></div>
+    <p class="cap">A small demonstration with made-up data.</p>
+  </div>
+</article>
+</div>
 
-        <div
-          class="w-12 h-0.5 mb-8 reveal delay-200"
-          style="background: var(--coral)"
-        ></div>
+<section class="w">
+  <h2 class="hd">More you can open now</h2>
+  <div class="live">
+    
+<a href="https://rdc.kuhes.ac.mw/">
+  <figure><img src="assets/img/conference-640.webp" width="640" height="400" alt="Homepage of the research conference site" loading="lazy"></figure>
+  <h3>Research conference</h3>
+  <p>Abstracts, reviews, payments, badges, judging, check-in and certificates, for an event that comes back every year.</p>
+</a>
+    
+<a href="https://verification.kuhes.ac.mw/">
+  <figure><img src="assets/img/certificate-check-640.webp" width="640" height="400" alt="Homepage of the certificate check" loading="lazy"></figure>
+  <h3>Certificate check</h3>
+  <p>An employer scans a code or types a number. The answer is honest: valid, replaced, revoked, or not found.</p>
+</a>
+    
+<a href="https://adolescentwellbeingmalawi.org/">
+  <figure><img src="assets/img/adolescent-health-640.webp" width="640" height="400" alt="Homepage of Adolescent Health and Wellbeing Malawi" loading="lazy"></figure>
+  <h3>Adolescent health</h3>
+  <p>A public health information site, designed in Figma and built on WordPress.</p>
+</a>
+  </div>
+</section>
 
-        <p
-          class="max-w-lg font-sans text-lg leading-relaxed mb-10 reveal delay-300"
-          style="color: var(--subtle)"
-        >
-          Building enterprise systems that replace manual processes and serve
-          thousands of users. Based in Blantyre, Malawi, open to remote and
-          international opportunities.
-        </p>
+<section class="w" id="how">
+  <h2 class="hd">How a project with me goes</h2>
+  <ol class="how"><li><h3>Follow one real request</h3><p>I watch one piece of work go from start to finish, and read the code if there is any.</p></li><li><h3>Write the rules down</h3><p>You get the rules in plain words and correct them before I build.</p></li><li><h3>Release in phases</h3><p>Each phase is something people can use. The old way stays available until the new one is trusted.</p></li><li><h3>Hand it over</h3><p>Tests, a guide and release notes, so your own team can run it without me.</p></li></ol>
+</section>
 
-        <div class="flex flex-wrap gap-3 reveal delay-400">
-          <button
-            @click="scrollTo('projects')"
-            class="btn-primary rounded-full"
-          >
-            View Projects →
-          </button>
-          <a
-            href="https://github.com/Lonjezano"
-            target="_blank"
-            rel="noopener"
-            class="btn-secondary rounded-full"
-            >GitHub</a
-          >
-          <a
-            href="https://www.linkedin.com/in/lonjezano/"
-            target="_blank"
-            rel="noopener"
-            class="btn-secondary rounded-full"
-            >LinkedIn</a
-          >
-        </div>
+<section class="w">
+  <h2 class="hd">Also built</h2>
+  <ul class="al"><li><b>Student records</b><span>Faculty support, plus student documents and assessment features in a system led by colleagues.</span><span class="meta">2022 to now</span></li><li><b>Student accommodation</b><span>Applications and room allocation. Sole developer.</span><span class="meta">2026</span></li><li><b>SMS and USSD services, Ctech</b><span>Services for people without internet access, built with Django and Africa’s Talking.</span><span class="meta">2021</span></li><li><b>Campus navigation, Mzuzu University</b><span>Final-year project. A mobile app that finds walking routes across campus.</span><span class="meta">2020</span></li></ul>
+</section>
 
-        <div class="flex items-center gap-2 mt-12 reveal delay-500">
-          <span class="w-2 h-2 rounded-full bg-green-600"></span>
-          <span class="font-mono text-xs" style="color: var(--muted)"
-            >Available for freelance &amp; remote roles</span
-          >
-        </div>
-      </div>
-    </section>
-    <hr class="fancy-hr" />
+<section class="w" id="about">
+  <div class="ab">
+    <div class="bio"><h2 class="hd">About me</h2><p>I have worked as a developer since 2021. My first projects were SMS and USSD services for people without internet access, so I still build pages that load fast and work on a small phone.</p><p>Today I lead the development of several systems at a national health sciences university in Malawi. I design the database and the screens, write the code, and support the people who use it.</p><p>I work from Blantyre, two hours ahead of London in winter, so my day overlaps with all of Europe and the morning in New York. I mostly use Laravel, Livewire, Alpine.js, MySQL and Docker. I have also delivered work in Django and WordPress.</p></div>
+    <div><div class="job"><p class="meta">July 2022 to now</p><div><h3>System Development and Support Officer</h3><p>Kamuzu University of Health Sciences, Blantyre</p></div></div><div class="job"><p class="meta">April to June 2022</p><div><h3>Assistant IT Officer</h3><p>Lilongwe University of Agriculture and Natural Resources</p></div></div><div class="job"><p class="meta">March 2021 to March 2022</p><div><h3>Software Developer</h3><p>Ctech Systems Limited, Lilongwe</p></div></div><div class="job"><p class="meta">August to October 2019</p><div><h3>IT Intern</h3><p>Mhub, Lilongwe</p></div></div><div class="job"><p class="meta">2016 to 2021</p><div><h3>BSc in ICT</h3><p>Mzuzu University</p></div></div></div>
+  </div>
+</section>
+</main>
 
-    <!-- ══ ABOUT ══ -->
-    <section id="about" class="py-28">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="grid md:grid-cols-[1fr_2fr] gap-16">
-          <div class="reveal-slide">
-            <p class="section-num mb-2">01</p>
-            <hr class="accent-hr mb-4" />
-            <h2
-              class="font-serif text-4xl font-bold leading-snug"
-              style="color: var(--text)"
-            >
-              The person<br />behind<br /><em style="color: var(--coral)"
-                >the code</em
-              >
-            </h2>
-          </div>
-
-          <div class="flex flex-col gap-5">
-            <p
-              class="font-sans text-lg leading-relaxed reveal delay-100"
-              style="color: var(--subtle)"
-            >
-              Software engineer with over five years of experience building and
-              maintaining enterprise-grade web applications in academic and
-              commercial environments. Work focuses on systems that replace
-              manual institutional processes, from paper-based admissions to
-              fragmented authentication.
-            </p>
-            <p
-              class="font-sans text-lg leading-relaxed reveal delay-200"
-              style="color: var(--subtle)"
-            >
-              At Kamuzu University of Health Sciences, delivered production
-              systems used institution-wide: admissions platform, centralised
-              SSO, grant management, research conference platform, and more.
-              Lead development end-to-end, from database design through
-              deployment.
-            </p>
-            <p
-              class="font-sans text-lg leading-relaxed reveal delay-300"
-              style="color: var(--subtle)"
-            >
-              BSc in ICT from Mzuzu University. Pursuing graduate study in
-              health informatics and e-learning for resource-limited settings.
-              Actively learning Japanese.
-            </p>
-            <div
-              class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 reveal delay-400"
-            >
-              <template x-for="fact in facts" :key="fact.label">
-                <div class="pt-4 border-t-2" style="border-color: var(--coral)">
-                  <p
-                    class="font-serif text-3xl font-bold"
-                    style="color: var(--text)"
-                    x-text="fact.value"
-                  ></p>
-                  <p
-                    class="font-mono text-xs mt-1 uppercase tracking-widest"
-                    style="color: var(--muted)"
-                    x-text="fact.label"
-                  ></p>
-                </div>
-              </template>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <hr class="fancy-hr" />
-
-    <!-- ══ SKILLS ══ -->
-    <section id="skills" class="py-28" style="background: var(--surface)">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="mb-14 reveal">
-          <p class="section-num mb-2">02</p>
-          <hr class="accent-hr mb-4" />
-          <h2 class="font-serif text-4xl font-bold" style="color: var(--text)">
-            Technical <em style="color: var(--coral)">toolkit</em>
-          </h2>
-        </div>
-
-        <div class="flex flex-col gap-8">
-          <template x-for="(group,i) in skills" :key="group.category">
-            <div class="reveal">
-              <p
-                class="font-mono text-xs tracking-[.2em] uppercase mb-3"
-                style="color: var(--muted)"
-                x-text="group.category"
-              ></p>
-              <div class="flex flex-wrap gap-2">
-                <template x-for="skill in group.items" :key="skill">
-                  <span class="skill-tag rounded-full" x-text="skill"></span>
-                </template>
-              </div>
-            </div>
-          </template>
-        </div>
-      </div>
-    </section>
-    <hr class="fancy-hr" />
-
-    <!-- ══ EXPERIENCE ══ -->
-    <section id="experience" class="py-28">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="mb-14 reveal">
-          <p class="section-num mb-2">03</p>
-          <hr class="accent-hr mb-4" />
-          <h2 class="font-serif text-4xl font-bold" style="color: var(--text)">
-            Work <em style="color: var(--coral)">history</em>
-          </h2>
-        </div>
-
-        <div class="pl-6 flex flex-col gap-10">
-          <template x-for="(job,i) in experience" :key="job.company">
-            <div class="relative reveal">
-              <div class="timeline-line"></div>
-              <svg
-                class="timeline-dot"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke-width="1.5"
-                stroke="currentColor"
-                style="color: var(--coral)"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="m6.75 7.5 3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"
-                />
-              </svg>
-
-              <div class="flex flex-wrap justify-between gap-2 mb-3">
-                <div>
-                  <h3
-                    class="font-serif text-lg font-semibold"
-                    style="color: var(--text)"
-                    x-text="job.role"
-                  ></h3>
-                  <a
-                    :href="job.url"
-                    target="_blank"
-                    rel="noopener"
-                    class="font-mono text-xs no-underline"
-                    style="color: var(--coral)"
-                    x-text="job.company"
-                  ></a>
-                  <span
-                    class="font-mono text-xs ml-2"
-                    style="color: var(--muted)"
-                    x-text="job.location"
-                  ></span>
-                </div>
-                <span
-                  class="font-mono text-xs border rounded-full px-3 py-1 self-start"
-                  style="color: var(--muted); border-color: var(--border)"
-                  x-text="job.period"
-                ></span>
-              </div>
-
-              <ul class="flex flex-col gap-2">
-                <template x-for="point in job.points" :key="point">
-                  <li
-                    class="flex gap-3 font-sans text-sm leading-relaxed"
-                    style="color: var(--subtle)"
-                  >
-                    <i
-                      class="fa-solid fa-caret-right shrink-0 mt-1 text-xs"
-                      style="color: var(--coral)"
-                    ></i>
-                    <span x-text="point"></span>
-                  </li>
-                </template>
-              </ul>
-            </div>
-          </template>
-        </div>
-      </div>
-    </section>
-    <hr class="fancy-hr" />
-
-    <!-- ══ PROJECTS ══ -->
-    <section id="projects" class="py-28" style="background: var(--surface)">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="mb-14 reveal">
-          <p class="section-num mb-2">04</p>
-          <hr class="accent-hr mb-4" />
-          <h2 class="font-serif text-4xl font-bold" style="color: var(--text)">
-            Selected <em style="color: var(--coral)">work</em>
-          </h2>
-        </div>
-
-        <!-- Filter tabs -->
-        <div class="flex flex-wrap gap-3 mb-10 reveal delay-100">
-          <template x-for="group in projectGroups" :key="group">
-            <button
-              @click="activeGroup=group; reObserve()"
-              class="rounded-full font-mono text-xs px-5 py-1.5 cursor-pointer transition-all"
-              :style="activeGroup===group
-              ? 'background:var(--coral); color:white; border:1px solid var(--coral)'
-              : 'background:transparent; border:1px solid var(--border); color:var(--muted)'"
-              x-text="group"
-            ></button>
-          </template>
-        </div>
-
-        <!-- Cards -->
-        <div class="grid md:grid-cols-2 gap-5">
-          <template
-            x-for="(project,i) in filteredProjects"
-            :key="project.title"
-          >
-            <div class="card reveal">
-              <div class="flex items-start justify-between mb-4">
-                <div class="flex items-center gap-2">
-                  <span
-                    class="font-mono text-xs tracking-widest uppercase"
-                    style="color: var(--coral)"
-                    x-text="project.group"
-                  ></span>
-                  <template x-if="project.internal">
-                    <span
-                      class="font-mono text-xs border rounded-full px-1.5 py-0.5"
-                      style="border-color: var(--border); color: var(--muted)"
-                      >Internal</span
-                    >
-                  </template>
-                </div>
-                <template x-if="project.url">
-                  <a
-                    :href="project.url"
-                    target="_blank"
-                    rel="noopener"
-                    class="text-sm no-underline transition-colors"
-                    style="color: var(--muted)"
-                  >
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  </a>
-                </template>
-              </div>
-
-              <h3
-                class="font-serif text-lg font-semibold mb-2"
-                style="color: var(--text)"
-                x-text="project.title"
-              ></h3>
-              <p
-                class="font-sans text-sm leading-relaxed mb-4"
-                style="color: var(--subtle)"
-                x-text="project.description"
-              ></p>
-
-              <div class="flex flex-wrap gap-1.5">
-                <template x-for="tech in project.stack" :key="tech">
-                  <span
-                    class="rounded-full font-mono text-xs border px-2 py-0.5"
-                    style="
-                      color: var(--muted);
-                      border-color: var(--border);
-                      background: var(--surface);
-                    "
-                    x-text="tech"
-                  ></span>
-                </template>
-              </div>
-
-              <p
-                class="font-mono text-xs mt-4"
-                style="color: var(--border)"
-                x-text="project.year"
-              ></p>
-            </div>
-          </template>
-        </div>
-      </div>
-    </section>
-    <hr class="fancy-hr" />
-
-    <!-- ══ CONTACT ══ -->
-    <section id="contact" class="py-28">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="max-w-xl">
-          <p class="section-num reveal mb-2">05</p>
-          <hr class="accent-hr reveal mb-6" />
-
-          <!-- clamp() has no Tailwind equivalent, must stay in style -->
-          <h2
-            class="font-serif font-bold leading-tight mb-6 reveal delay-100"
-            style="font-size: clamp(2rem, 5vw, 3.5rem); color: var(--text)"
-          >
-            Let's build something<br /><em style="color: var(--coral)"
-              >worth using.</em
-            >
-          </h2>
-
-          <p
-            class="font-sans text-base leading-relaxed mb-10 reveal delay-200"
-            style="color: var(--subtle)"
-          >
-            Open to senior developer roles, remote opportunities, international
-            positions, and freelance projects. Reach out directly, I respond
-            promptly.
-          </p>
-
-          <div class="flex flex-col gap-3 reveal delay-300">
-            <a href="mailto:chingalonje@gmail.com" class="contact-row">
-              <div
-                class="w-10 h-10 border flex items-center justify-center text-base"
-                style="border-color: var(--border); color: var(--coral)"
-              >
-                <i class="fa-solid fa-envelope"></i>
-              </div>
-              <div>
-                <p
-                  class="font-mono text-xs tracking-widest uppercase"
-                  style="color: var(--muted)"
-                >
-                  Email
-                </p>
-                <p class="font-sans text-base" style="color: var(--text)">
-                  chingalonje@gmail.com
-                </p>
-              </div>
-              <i
-                class="fa-solid fa-chevron-right ml-auto text-xs"
-                style="color: var(--border)"
-              ></i>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/lonjezano/"
-              target="_blank"
-              rel="noopener"
-              class="contact-row"
-            >
-              <div
-                class="w-10 h-10 border flex items-center justify-center text-base"
-                style="border-color: var(--border); color: var(--coral)"
-              >
-                <i class="fa-brands fa-linkedin-in"></i>
-              </div>
-              <div>
-                <p
-                  class="font-mono text-xs tracking-widest uppercase"
-                  style="color: var(--muted)"
-                >
-                  LinkedIn
-                </p>
-                <p class="font-sans text-base" style="color: var(--text)">
-                  in/lonjezano
-                </p>
-              </div>
-              <i
-                class="fa-solid fa-chevron-right ml-auto text-xs"
-                style="color: var(--border)"
-              ></i>
-            </a>
-
-            <a
-              href="https://github.com/Lonjezano"
-              target="_blank"
-              rel="noopener"
-              class="contact-row"
-            >
-              <div
-                class="w-10 h-10 border flex items-center justify-center text-base"
-                style="border-color: var(--border); color: var(--coral)"
-              >
-                <i class="fa-brands fa-github"></i>
-              </div>
-              <div>
-                <p
-                  class="font-mono text-xs tracking-widest uppercase"
-                  style="color: var(--muted)"
-                >
-                  GitHub
-                </p>
-                <p class="font-sans text-base" style="color: var(--text)">
-                  github.com/Lonjezano
-                </p>
-              </div>
-              <i
-                class="fa-solid fa-chevron-right ml-auto text-xs"
-                style="color: var(--border)"
-              ></i>
-            </a>
-          </div>
-
-          <p
-            class="font-mono text-xs mt-8 reveal delay-400"
-            style="color: var(--muted)"
-          >
-            <i
-              class="fa-solid fa-location-dot mr-1.5"
-              style="color: var(--coral)"
-            ></i>
-            Blantyre, Malawi &nbsp;·&nbsp; Open to remote worldwide
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══ FOOTER ══ -->
-    <footer
-      class="border-t py-8"
-      style="border-color: var(--border); background: var(--surface)"
-    >
-      <div
-        class="max-w-6xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4"
-      >
-        <span class="font-mono text-xs" style="color: var(--muted)"
-          >© 2026 Lonjezo Chingayipe</span
-        >
-        <span class="font-mono text-xs" style="color: var(--border)"
-          >Built with Tailwind + Alpine.js</span
-        >
-      </div>
-    </footer>
-
-    <!-- ══ ALPINE DATA ══ -->
-    <script>
-      function portfolio() {
-        return {
-          activeSection: "hero",
-          activeGroup: "All",
-
-          sections: [
-            { id: "hero", label: "Home" },
-            { id: "about", label: "About" },
-            { id: "skills", label: "Skills" },
-            { id: "experience", label: "Experience" },
-            { id: "projects", label: "Projects" },
-            { id: "contact", label: "Contact" },
-          ],
-
-          scrollTo(id) {
-            document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-          },
-
-          init() {
-            /* ── Section tracking ── */
-            const sObs = new IntersectionObserver(
-              (entries) =>
-                entries.forEach((e) => {
-                  if (e.isIntersecting) this.activeSection = e.target.id;
-                }),
-              { threshold: 0.3 },
-            );
-            this.sections.forEach((s) => {
-              const el = document.getElementById(s.id);
-              if (el) sObs.observe(el);
-            });
-
-            /* ── Reveal observer ── */
-            this._rObs = new IntersectionObserver(
-              (entries) =>
-                entries.forEach((e) => {
-                  if (e.isIntersecting) {
-                    e.target.classList.add("show");
-                    this._rObs.unobserve(e.target);
-                  }
-                }),
-              { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
-            );
-
-            const attachReveals = () => {
-              document
-                .querySelectorAll(
-                  ".reveal:not(.show), .reveal-slide:not(.show)",
-                )
-                .forEach((el) => this._rObs.observe(el));
-            };
-
-            /* MutationObserver catches new elements added by x-for on every render cycle */
-            this._mObs = new MutationObserver(() => attachReveals());
-            this._mObs.observe(document.body, {
-              childList: true,
-              subtree: true,
-            });
-
-            /* Run once after Alpine finishes the initial render */
-            this.$nextTick(() => attachReveals());
-          },
-
-          reObserve() {
-            this.$nextTick(() => {
-              document
-                .querySelectorAll(
-                  ".reveal:not(.show), .reveal-slide:not(.show)",
-                )
-                .forEach((el) => this._rObs.observe(el));
-            });
-          },
-
-          facts: [
-            { value: "5+", label: "Years exp" },
-            { value: "8+", label: "Systems" },
-            { value: "2", label: "Languages" },
-            { value: "MSc", label: "Target" },
-          ],
-
-          skills: [
-            {
-              category: "Languages",
-              items: [
-                "PHP",
-                "Python",
-                "JavaScript",
-                "Java",
-                "Kotlin",
-                "C#",
-                "C++",
-                "HTML",
-                "CSS",
-              ],
-            },
-            {
-              category: "Frameworks & Libraries",
-              items: [
-                "Laravel",
-                "Livewire",
-                "Laminas",
-                "Django",
-                "React",
-                "Node.js",
-                "Bootstrap",
-                "Tailwind CSS",
-                "Scrapy",
-                "Kivy",
-                ".NET",
-              ],
-            },
-            {
-              category: "Databases",
-              items: ["MySQL", "PostgreSQL", "MongoDB"],
-            },
-            {
-              category: "Tools & Platforms",
-              items: [
-                "Git",
-                "Docker",
-                "Linux",
-                "Figma",
-                "WordPress (Divi)",
-                "VS Code",
-                "IntelliJ IDEA",
-              ],
-            },
-            {
-              category: "Soft Skills",
-              items: [
-                "Analytical Thinking",
-                "Problem-Solving",
-                "Collaboration",
-                "Adaptability",
-                "Active Listening",
-              ],
-            },
-          ],
-
-          experience: [
-            {
-              role: "System Development and Support Officer",
-              company: "Kamuzu University of Health Sciences",
-              url: "https://www.kuhes.ac.mw/",
-              location: "Blantyre, MW",
-              period: "07/2022 — Present",
-              points: [
-                "Designed and built the KUHeS Admissions System (2023), then independently refactored the entire codebase in 2026, redesigning the database schema, overhauling the UI, and introducing report generation, batch downloads, and parallel processing, replacing a fully paper-based process and reducing manual admissions workload by up to 40%.",
-                "Engineered a centralised SSO system adopted across all internal university platforms, eliminating siloed authentication and enabling seamless access from a single login.",
-                "Delivered four additional production systems: RDC platform, Grant-Hub, Workflow Automation System, and a public health information website.",
-                "Serve as technical support lead for assigned faculties within SARIS, resolving bugs, supporting exam management, and handling student queries.",
-              ],
-            },
-            {
-              role: "Software Developer",
-              company: "Ctech Systems Limited",
-              url: "https://www.ctech.mw/",
-              location: "Lilongwe, MW",
-              period: "03/2021 — 03/2022",
-              points: [
-                "Developed USSD and SMS applications using Django with Africa's Talking APIs.",
-                "Built automated web scraping tools for structured data extraction.",
-                "Managed deployment and hosting across production servers.",
-              ],
-            },
-            {
-              role: "Assistant IT Officer",
-              company: "LUANAR",
-              url: "https://luanar.ac.mw/",
-              location: "Lilongwe, MW",
-              period: "04/2022 — 06/2022",
-              points: [
-                "Provided first-line IT support to staff and students, resolving hardware and peripheral issues.",
-                "Assisted with server administration including backup management and system restarts.",
-              ],
-            },
-            {
-              role: "IT Intern",
-              company: "Mhub",
-              url: "https://mhubmw.com/",
-              location: "Lilongwe, MW",
-              period: "08/2019 — 10/2019",
-              points: [
-                "Configured and deployed portable Keepod drives with bootable Linux environments for underserved communities.",
-              ],
-            },
-          ],
-
-          projectGroups: ["All", "Professional", "Academic", "Personal"],
-
-          projects: [
-            {
-              group: "Professional",
-              title: "KUHeS Admissions System",
-              description:
-                "Online admissions platform replacing a fully paper-based process. Refactored solo in 2026 with new DB schema, improved UI, report generation, and batch/parallel downloads.",
-              stack: [
-                "PHP (Laravel)",
-                "Livewire",
-                "MySQL",
-                "JavaScript (Apline Js)",
-              ],
-              url: "https://admissions.kuhes.ac.mw/",
-              internal: false,
-              year: "2023 — 2026",
-            },
-            {
-              group: "Professional",
-              title: "KUHeS SSO System",
-              description:
-                "Centralised authentication backbone for all internal KUHeS platforms. Single login grants access to every connected institutional application.",
-              stack: ["PHP (Laravel)", "MySQL", "JavaScript (Apline Js)"],
-              url: null,
-              internal: true,
-              year: "2026",
-            },
-            {
-              group: "Professional",
-              title: "KUHeS RDC System",
-              description:
-                "Event and abstract management for the university's annual research conference. Registrations, submissions, peer review, and dissemination.",
-              stack: [
-                "PHP (Laravel)",
-                "Livewire",
-                "MySQL",
-                "JavaScript (Apline Js)",
-              ],
-              url: "https://rdc.kuhes.ac.mw/",
-              internal: false,
-              year: "2024 - 2026",
-            },
-            {
-              group: "Professional",
-              title: "KUHeS Grant-Hub",
-              description:
-                "Internal grant management tracking research grant lifecycles, submissions, approvals, and reporting across departments.",
-              stack: [
-                "PHP (Laravel)",
-                "Livewire",
-                "MySQL",
-                "JavaScript (Apline Js)",
-              ],
-              url: null,
-              internal: true,
-              year: "2025",
-            },
-            {
-              group: "Professional",
-              title: "KUHeS Workflow System",
-              description:
-                "Digital workflow automation streamlining administrative and approval processes institution-wide.",
-              stack: ["PHP (Laravel)", "JavaScript (JQuery)"],
-              url: null,
-              internal: true,
-              year: "2023",
-            },
-            {
-              group: "Professional",
-              title: "Adolescent Health Malawi",
-              description:
-                "Public health information platform improving access to adolescent health resources in Malawi.",
-              stack: ["PHP", "JavaScript", "WordPress (Divi)", "Figma"],
-              url: "https://adolescentwellbeingmalawi.org/",
-              internal: false,
-              year: "2024",
-            },
-            {
-              group: "Professional",
-              title: "Ctech SMS/USSD App",
-              description:
-                "SMS and USSD platform via Africa's Talking API extending digital services to users without internet access.",
-              stack: ["Python (Django)", "JavaScript"],
-              url: null,
-              internal: true,
-              year: "2021",
-            },
-            {
-              group: "Academic",
-              title: "Mzuzu University Nav System",
-              description:
-                "Final year capstone: Python mobile navigation app for a university campus using OpenStreetMap and Graphhopper API with graph traversal algorithms.",
-              stack: [
-                "Python (Kivy)",
-                "KivyMD",
-                "OpenStreetMap",
-                "Graphhopper",
-              ],
-              url: null,
-              internal: false,
-              year: "2020",
-            },
-            {
-              group: "Personal",
-              title: "Web Scraper Toolkit",
-              description:
-                "Automated scraping tool for structured data extraction enabling research and analytics.",
-              stack: ["Python (Django)", "Scrapy", "JavaScript"],
-              url: null,
-              internal: false,
-              year: "2021",
-            },
-          ],
-
-          get filteredProjects() {
-            return this.activeGroup === "All"
-              ? this.projects
-              : this.projects.filter((p) => p.group === this.activeGroup);
-          },
-        };
-      }
-    </script>
-  </body>
+<footer class="fin" id="contact">
+  <div class="w">
+    <h2>What is stuck?</h2>
+    <form class="cmp" data-compose action="mailto:chingalonje@gmail.com" method="post" enctype="text/plain">
+      <p>Hello Lonjezo, I would like to talk about <label><span class="sr">What you need</span><select name="t"><option>approvals that get stuck</option><option>an old system</option><option>sign-in and access</option><option>paper and spreadsheets</option><option>a senior engineering role</option><option>something else</option></select></label> for <label><span class="sr">Who it is for</span><select name="w"><option>a company</option><option>a school or university</option><option>a health organisation</option><option>a non-profit</option><option>a government office</option><option>my own project</option></select></label>.</p>
+      <button type="submit">Write the email</button>
+      <span class="cmp-n">Opens your email app, addressed to chingalonje@gmail.com</span>
+    </form>
+    <ul class="el">
+      <li><a href="mailto:chingalonje@gmail.com">chingalonje@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lonjezano">LinkedIn</a></li>
+      <li><a href="https://github.com/Lonjezano">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="assets/site.js?v=e66d25b0"></script>
+</body>
 </html>

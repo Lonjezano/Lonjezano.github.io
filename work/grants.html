@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="XMXabySyaIy33_clDTHJVScO_gy1zyclNpB5OYCJHXA">
+<title>Changing a process while work is moving through it | Lonjezo Chingayipe</title>
+<meta name="author" content="Lonjezo Chingayipe">
+<meta name="description" content="A grant can take months to pass its reviews, and the review steps change. The workflow is versioned, so new grants take the new steps and old ones finish on theirs.">
+<meta name="theme-color" content="#C94B3A">
+<link rel="canonical" href="https://lonjezano.github.io/work/grants.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lonjezo Chingayipe">
+<meta property="og:title" content="Changing a process while work is moving through it | Lonjezo Chingayipe">
+<meta property="og:description" content="A grant can take months to pass its reviews, and the review steps change. The workflow is versioned, so new grants take the new steps and old ones finish on theirs.">
+<meta property="og:url" content="https://lonjezano.github.io/work/grants.html">
+<meta property="og:image" content="https://lonjezano.github.io/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I make slow approvals move. Lonjezo Chingayipe, software engineer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+<link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=172f9b76">
+<script>
+(() => {
+  const project = (url) => (/\/work\/(\w+)/.exec(url || '') || [])[1];
+  const title = (id) => id && document.querySelector('[data-t="' + id + '"]');
+  const name = (el, transition) => {
+    const heading = document.querySelector('[data-case] h1');
+    if (heading) heading.style.viewTransitionName = 'none';
+    el.style.viewTransitionName = 'ttl';
+    transition.finished.catch(() => {}).then(() => {
+      el.style.viewTransitionName = '';
+      if (heading) heading.style.viewTransitionName = '';
+    });
+  };
+  addEventListener('pageswap', (e) => {
+    const el = e.viewTransition && e.activation && title(project(e.activation.entry.url));
+    if (el) name(el, e.viewTransition);
+  });
+  addEventListener('pagereveal', (e) => {
+    const from = e.viewTransition && self.navigation && navigation.activation && navigation.activation.from;
+    const el = from && !document.querySelector('[data-case]') && title(project(from.url));
+    if (el) name(el, e.viewTransition);
+  });
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Changing a process while work is moving through it","description":"A grant can take months to pass its reviews, and the review steps change. The workflow is versioned, so new grants take the new steps and old ones finish on theirs.","url":"https://lonjezano.github.io/work/grants.html","author":{"@type":"Person","name":"Lonjezo Chingayipe","url":"https://lonjezano.github.io/","jobTitle":"Software engineer","email":"mailto:chingalonje@gmail.com","worksFor":{"@type":"CollegeOrUniversity","name":"Kamuzu University of Health Sciences"},"address":{"@type":"PostalAddress","addressLocality":"Blantyre","addressCountry":"MW"},"sameAs":["https://www.linkedin.com/in/lonjezano","https://github.com/Lonjezano"]}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+<article data-case="grants">
+  <div class="fh">
+<header class="w top">
+  <a class="me" href="../index.html">Lonjezo Chingayipe</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#how">How I work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="#contact">Write to me</a></li>
+    </ul>
+  </nav>
+</header>
+    <div class="w">
+      <a class="bk" href="../index.html#work">All work</a>
+      <h1>Changing a process while work is moving through it</h1>
+      <p class="st">A grant can take months to pass its reviews, and the review steps change. The workflow is versioned, so new grants take the new steps and old ones finish on theirs.</p>
+      
+    </div>
+  </div>
+  <div class="fd"><div class="w">
+<div class="dm vs" data-demo="version">
+<div class="dm-h"><b>Grants in progress</b><span class="ct" aria-live="polite">Process version 1</span></div>
+<ul>
+<li><b>Malaria survey</b><span>Version 1</span>
+<div class="sp" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div></li>
+<li><b>Nursing outreach</b><span>Version 1</span>
+<div class="sp" role="img" aria-label="Step 2 of 3"><i class="on"></i><i class="on"></i><i></i></div></li></ul>
+<div class="ac"><button type="button" class="bt ch">Add a legal review</button><button type="button" class="bt nw">Start a new grant</button></div>
+<p class="ms" aria-live="polite">Change the process and see who it affects.</p></div><p class="cap">A small demonstration with made-up data.</p></div></div>
+  <div class="w fb">
+    <div>
+      <h2>The situation</h2>
+      <p>A research grant passes several reviews and then runs for years as a project. The review process itself changes in that time.</p>
+      <h2>What I did</h2>
+      <p>I lead the application, and built the versioned workflow engine behind the approvals.</p>
+      <h2>Decisions that mattered</h2>
+      <div class="dec"><h3>Version the workflow</h3><p>Administrators can change the steps. A grant already in progress stays on the version it started on.</p></div><div class="dec"><h3>One desk for each role</h3><p>People often hold several roles, so the dashboard shows the work of one role at a time.</p></div>
+      <h2>Where it stands</h2>
+      <p>The main stages of a grant now run on one workflow engine.</p>
+      <div class="fit"><p>Your process changes, but the software makes every change painful.</p><a class="btn" href="#contact">Write to me about it</a></div>
+    </div>
+    <dl class="nt">
+      <dt>System</dt><dd>Grant tracking, for a university</dd>
+      <dt>My role</dt><dd>Lead developer, in a small team</dd>
+      <dt>Who did what</dt><dd>Built with colleagues in 2025. I have led the development since and rebuilt the workflow in 2026.</dd>
+      <dt>Period</dt><dd>2025 to now</dd>
+      
+      
+      <dt>Built with</dt><dd>Laravel, Livewire, MySQL</dd>
+      <dt>About this page</dt><dd>This is an internal system, so I describe the approach and leave out the details.</dd>
+    </dl>
+  </div>
+  <p class="w nx">Next case<a href="verification.html" data-t="verification">Certificates that anyone can check</a></p>
+</article>
+</main>
+
+<footer class="fin" id="contact">
+  <div class="w">
+    <h2>What is stuck?</h2>
+    <form class="cmp" data-compose action="mailto:chingalonje@gmail.com" method="post" enctype="text/plain">
+      <p>Hello Lonjezo, I would like to talk about <label><span class="sr">What you need</span><select name="t"><option>approvals that get stuck</option><option>an old system</option><option>sign-in and access</option><option>paper and spreadsheets</option><option>a senior engineering role</option><option>something else</option></select></label> for <label><span class="sr">Who it is for</span><select name="w"><option>a company</option><option>a school or university</option><option>a health organisation</option><option>a non-profit</option><option>a government office</option><option>my own project</option></select></label>.</p>
+      <button type="submit">Write the email</button>
+      <span class="cmp-n">Opens your email app, addressed to chingalonje@gmail.com</span>
+    </form>
+    <ul class="el">
+      <li><a href="mailto:chingalonje@gmail.com">chingalonje@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/lonjezano">LinkedIn</a></li>
+      <li><a href="https://github.com/Lonjezano">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/site.js?v=e66d25b0"></script>
+</body>
+</html>
