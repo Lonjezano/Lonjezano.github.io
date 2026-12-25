@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript. No framework, no libraries and no requests to ot
 │   ├── site.css          # Styles, edit directly
 │   ├── site.js           # Demonstrations and email composer, edit directly
 │   ├── fonts/            # Mona Sans and STIX Two Text, with their licences
-│   └── img/
+│   └── img/          # Screenshots, logo.svg, icons and the share image
 ├── src/
 │   ├── content.mjs       # Everything the site says
 │   ├── demos.mjs         # Markup of the working demonstrations
@@ -27,7 +27,7 @@ Plain HTML, CSS and JavaScript. No framework, no libraries and no requests to ot
 
 ## Changing something
 
-1. Edit `src/content.mjs` for words, `assets/site.css` for looks, or `src/build.mjs` for page structure.
+1. Edit `src/content.mjs` for words, `assets/site.css` for looks (all colours are in the `:root` block at the top), or `src/build.mjs` for page structure.
 2. Rebuild the pages. This needs Node 18 or later and nothing installed:
 
    ```bash

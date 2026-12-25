@@ -1,6 +1,7 @@
 // Everything the site says. Edit here, then run: npm run site
 export const me = {
   name: 'Lonjezo Chingayipe',
+  title: 'Systems developer',
   email: 'chingalonje@gmail.com',
   li: 'https://www.linkedin.com/in/lonjezano',
   gh: 'https://github.com/Lonjezano',
@@ -74,7 +75,7 @@ export const cases = {
     internal: true,
     name: 'Single sign-on',
     years: '2025 to now',
-    role: 'Lead developer',
+    role: 'Lead and sole developer of the sign-in service',
     team: 'I built the sign-in service and the package that connects applications to it. A colleague contributed to another part of the same application.',
     context:
       'When every application has its own way to sign in, people juggle passwords and access has to be managed one system at a time.',
@@ -94,18 +95,18 @@ export const cases = {
       ],
     ],
     result:
-      'The service, the package and the guide are built, and applications have been integrated with them.',
+      'The service is in use by thousands of people, and applications have been integrated with it through the package.',
     stack: ['Laravel', 'MySQL'],
   },
   grants: {
     internal: true,
     name: 'Grant tracking',
     years: '2025 to now',
-    role: 'Lead developer, in a small team',
-    team: 'Built with colleagues in 2025. I have led the development since and rebuilt the workflow in 2026.',
+    role: 'Co-lead developer, in a small team',
+    team: 'Built with colleagues in 2025. I co-lead the development and rebuilt the workflow in 2026.',
     context:
       'A research grant passes several reviews and then runs for years as a project. The review process itself changes in that time.',
-    part: 'I lead the application, and built the versioned workflow engine behind the approvals.',
+    part: 'I co-lead the application, and built the versioned workflow engine behind the approvals.',
     decisions: [
       [
         'Version the workflow',
@@ -129,7 +130,7 @@ export const cases = {
     team: 'The first version was a team build in 2023. I rebuilt it on my own in 2026.',
     context:
       'Applying to the university was a paper process. The 2023 system moved applications online. The next problem was what happened after an application arrived.',
-    part: 'I redesigned the database, broke a very large application form into parts that can be tested, and added the selection stages, offer letters and bulk downloads.',
+    part: 'I redesigned the database and the interface, broke a very large application form into parts that can be tested, and added the selection stages, offer letters, reports and bulk downloads.',
     decisions: [
       ['Follow the written procedure', 'The selection stages follow the university’s own written procedure.'],
       [
@@ -139,7 +140,7 @@ export const cases = {
       ['Make one-time actions safe', 'Sending an offer twice has no second effect.'],
     ],
     result:
-      'The 2026 rebuild is live and takes applications online. It added the selection stages and offer letters.',
+      'The system serves thousands of applicants. The 2026 rebuild is live, and it added the selection stages and offer letters.',
     stack: ['Laravel', 'Livewire', 'MySQL', 'Alpine.js'],
   },
   verification: {
@@ -188,7 +189,7 @@ export const cases = {
       ],
       ['Certificates that can be checked', 'Attendance certificates carry a number that anyone can look up.'],
     ],
-    result: 'It has supported the conference since 2024, most recently the fifth edition.',
+    result: 'It has supported the conference since 2024, most recently the fifth edition, and serves around 700 users.',
     stack: ['Laravel', 'MySQL', 'Alpine.js'],
   },
 };
@@ -200,14 +201,24 @@ export const more = [
   ],
   ['Student accommodation', '2026', 'Applications and room allocation. Sole developer.'],
   [
+    'Sports complex website',
+    'In development',
+    'A public website for a university sports complex, built with a colleague in Winter CMS.',
+  ],
+  [
     'SMS and USSD services, Ctech',
     '2021',
     'Services for people without internet access, built with Django and Africa’s Talking.',
   ],
   [
+    'Data collection tools, Ctech',
+    '2021',
+    'Web scraping tools that supplied data for business analytics and research, built with Django and Scrapy.',
+  ],
+  [
     'Campus navigation, Mzuzu University',
-    '2020',
-    'Final-year project. A mobile app that finds walking routes across campus.',
+    '2019 to 2020',
+    'Final-year project. A mobile app that finds the best walking route across campus, built in Python on OpenStreetMap data.',
   ],
 ];
 export const jobs = [
@@ -215,7 +226,7 @@ export const jobs = [
     'July 2022 to now',
     'System Development and Support Officer',
     'Kamuzu University of Health Sciences, Blantyre',
-    'Design, build and support the university’s internal and public systems, and support faculties using the student records system.',
+    'I lead or co-lead several of the university’s systems, from design to launch and support. I also lead containerised deployment, support faculties using the student records system, and have trained a developer and two interns. In my current title since July 2024.',
   ],
   [
     'April to June 2022',
@@ -224,10 +235,22 @@ export const jobs = [
     'First-line support for staff and students, backups and server restarts.',
   ],
   [
-    'March 2021 to March 2022',
+    'March 2022',
+    'Research Assistant',
+    'Yamba Malawi, Lilongwe',
+    'Interviewed people across the district in a two-week survey on how children’s lives had improved.',
+  ],
+  [
+    'August to September 2021',
+    'Research Assistant',
+    'Royal Tropical Institute, Machinga',
+    'Ran tablet questionnaires for a baseline study with young people, tested the study tools and transcribed the qualitative data.',
+  ],
+  [
+    'March 2021 to 2022',
     'Software Developer',
     'Ctech Systems Limited, Lilongwe',
-    'SMS and USSD applications, data collection tools, and hosting for several web applications.',
+    'SMS and USSD applications, data collection tools, and hosting for web applications. An industrial attachment until June 2021, then commissioned projects.',
   ],
   [
     'August to October 2019',
@@ -279,7 +302,7 @@ export const pitch = {
   },
   rdc: {
     t: 'A yearly conference run from one system',
-    s: 'Abstracts, reviews, payments, badges, judging, check-in and certificates, for an event that comes back every year.',
+    s: 'Abstracts, reviews, payments, badges, judging, check-in and certificates, for a yearly event with around 700 users.',
     fit: 'You run an event or a programme with many moving parts and a small team.',
   },
 };
@@ -330,7 +353,7 @@ export const topics = [
 export const beforeAfter = {
   admissions: [
     'Applying to the university was a paper process.',
-    'Applicants apply online. Staff review, interview, select and send offers in the same place. I rebuilt it on my own in 2026.',
+    'Thousands of applicants apply online. Staff review, interview, select and send offers in the same place. I rebuilt it on my own in 2026.',
   ],
   finance: [
     'Approvers had to look in several places for the work waiting for them.',
@@ -342,7 +365,7 @@ export const beforeAfter = {
   ],
   sso: [
     'Each application had its own way to sign in, and access was managed one system at a time.',
-    'One account, and one place to manage access.',
+    'One account, used by thousands of people, and one place to manage access.',
   ],
   grants: [
     'The review steps change while grants are still moving through them.',
@@ -371,7 +394,17 @@ export const forWhom = [
   'my own project',
 ];
 export const bio = [
-  'I have worked as a developer since 2021. My first projects were SMS and USSD services for people without internet access, so I still build pages that load fast and work on a small phone.',
-  'Today I lead the development of several systems at a national health sciences university in Malawi. I design the database and the screens, write the code, and support the people who use it.',
+  'I am a systems developer with more than five years of experience. My first projects were SMS and USSD services for people without internet access, so I still build pages that load fast and work on a small phone.',
+  'Today I build the systems a health sciences university in Malawi depends on. I take them from requirements and design through launch and long-term support, and I train developers and interns along the way.',
+  'I care most about software for health and education in places with slow connections and few resources. I have also worked as a research assistant, interviewing people in the field.',
   'I work from Blantyre, two hours ahead of London in winter, so my day overlaps with all of Europe and the morning in New York. I mostly use Laravel, Livewire, Alpine.js, MySQL and Docker. I have also delivered work in Django and WordPress.',
+];
+
+export const skills = [
+  ['Languages', 'PHP, Python, JavaScript, Java, Kotlin, C#, HTML and CSS'],
+  ['Frameworks', 'Laravel, Livewire, Laminas, Django, React, Node.js, .NET, Tailwind CSS, Alpine.js and Scrapy'],
+  ['Data and tools', 'MySQL, PostgreSQL, MongoDB, Git, Docker, Linux, Figma and WordPress'],
+  ['Practices', 'Systems design, database architecture, REST API integration, CI/CD and requirements analysis'],
+  ['I speak', 'English and Chichewa, and I am learning Japanese'],
+  ['Community', 'Blantyre Rotaract Club and Greater Kabula Leo Lion Club'],
 ];

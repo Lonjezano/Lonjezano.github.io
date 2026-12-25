@@ -17,6 +17,7 @@ import {
   bio,
   topics,
   forWhom,
+  skills,
 } from './content.mjs';
 import { demos } from './demos.mjs';
 
@@ -40,7 +41,7 @@ const options = (list) => list.map((text) => `<option>${text}</option>`).join(''
 
 const header = (home) => `
 <header class="w top">
-  <a class="me" href="${home || '#main'}">${me.name}</a>
+  <a class="me" href="${home || '#main'}"><img src="${home ? '../' : ''}assets/img/logo.svg" width="36" height="36" alt="">${me.name}</a>
   <nav aria-label="Main">
     <ul>
       <li><a href="${home}#work">Work</a></li>
@@ -102,20 +103,21 @@ const page = ({ path, base, title, description, body, data, home }) => `<!doctyp
 <title>${title}</title>
 <meta name="author" content="${me.name}">
 <meta name="description" content="${attr(description)}">
-<meta name="theme-color" content="#C94B3A">
+<meta name="theme-color" content="#17233A">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${me.name}">
 <meta property="og:title" content="${attr(title)}">
 <meta property="og:description" content="${attr(description)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}assets/img/share.jpg">
+<meta property="og:image" content="${SITE}${asset('img/share.jpg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="I make slow approvals move. ${me.name}, software engineer.">
+<meta property="og:image:alt" content="From first idea to everyday use. ${me.name}, systems developer.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="64x64" href="${base}assets/img/icon-64.png">
-<link rel="apple-touch-icon" href="${base}assets/img/icon-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="${base}${asset('img/icon-64.png')}">
+<link rel="icon" type="image/svg+xml" href="${base}${asset('img/logo.svg')}">
+<link rel="apple-touch-icon" href="${base}${asset('img/icon-180.png')}">
 <link rel="preload" href="${base}assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}${asset('site.css')}">
@@ -138,10 +140,10 @@ ${footer}
 
 // One note per request in the queue: text, background, ink, horizontal shift, vertical shift, tilt.
 const notes = [
-  ['Toner form, page 2 of 3', '#FFFFFF', '#1A1614', '-13%', '-34px', '-7deg'],
-  ['RE: RE: RE: any update?', '#1A1614', '#F5F3EF', '8%', '-14px', '5deg'],
-  ['quote_final_v3 (2).pdf', '#DDD9D0', '#1A1614', '-19%', '6px', '-4deg'],
-  ['3 missed calls from finance', '#8B3328', '#FFFFFF', '7%', '4px', '5deg'],
+  ['Toner form, page 2 of 3', '#fff', 'var(--ink)', '-13%', '-34px', '-7deg'],
+  ['RE: RE: RE: any update?', 'var(--field-2)', '#fff', '8%', '-14px', '5deg'],
+  ['quote_final_v3 (2).pdf', 'var(--line)', 'var(--ink)', '-19%', '6px', '-4deg'],
+  ['3 missed calls from finance', 'var(--glow)', 'var(--ink)', '7%', '4px', '5deg'],
 ];
 const heroQueue = () => {
   let open = 0;
@@ -155,10 +157,10 @@ const heroQueue = () => {
 };
 
 const skins = {
-  documents: '--c:#ECE9E3;--c2:#DDD9D0',
-  sso: '--c:#C94B3A;--t:#fff;--m:#fff;--a:#fff;--n:#F5F3EF;--c2:#8B3328;--k:#fff',
-  grants: '--c:#fff;--n:#ECE9E3;--c2:#E06858',
-  verification: '--c:#1A1614;--t:#F5F3EF;--m:#DDD9D0;--a:#E06858;--n:#F5F3EF;--c2:#C94B3A;--k:#fff',
+  documents: '--c:var(--sand);--c2:var(--line)',
+  sso: '--c:var(--accent);--t:#fff;--m:#fff;--a:#fff;--n:var(--base);--c2:var(--accent-2);--k:#fff',
+  grants: '--c:#fff;--n:var(--sand);--c2:var(--tint)',
+  verification: '--c:var(--field);--t:#fff;--m:var(--line);--a:var(--glow);--n:var(--base);--c2:var(--field-2);--k:#fff',
 };
 const url = (id) => `work/${id}.html`;
 const pair = (id) => `
@@ -192,10 +194,10 @@ const site = (link, image, alt, title, text) => `
 const homepage = () => `
 <div class="hero">${header('')}
   <div class="w">
-    <h1>I make slow approvals move.</h1>
+    <h1>From first idea to everyday use.</h1>
     <div class="hg">
       <div>
-        <p class="ld">I am Lonjezo Chingayipe, a software engineer. I build the systems that replace the forms, the email threads and the spreadsheet nobody trusts.</p>
+        <p class="ld">I am Lonjezo Chingayipe, a systems developer. I build the systems that replace the forms, the email threads and the spreadsheet nobody trusts.</p>
         <div class="act"><a class="btn k" href="#contact">Tell me what is stuck</a><a href="#work">See the work</a></div>
         <a class="pf" href="${ADMISSIONS}">
           ${admissionsImage('(max-width: 620px) 92vw, 300px', '')}
@@ -253,7 +255,7 @@ const homepage = () => `
   <div class="live">
     ${site(cases.rdc.link, 'conference', 'Homepage of the research conference site', 'Research conference', pitch.rdc.s)}
     ${site(cases.verification.link, 'certificate-check', 'Homepage of the certificate check', 'Certificate check', pitch.verification.s)}
-    ${site('https://adolescentwellbeingmalawi.org/', 'adolescent-health', 'Homepage of Adolescent Health and Wellbeing Malawi', 'Adolescent health', 'A public health information site, designed in Figma and built on WordPress.')}
+    ${site('https://adolescentwellbeingmalawi.org/', 'adolescent-health', 'Homepage of Adolescent Health and Wellbeing Malawi', 'Adolescent health', 'The public site of a global health research project funded by NIHR, designed in Figma and built on WordPress.')}
   </div>
 </section>
 
@@ -267,13 +269,18 @@ const homepage = () => `
   <ul class="al">${more.map(([name, when, text]) => `<li><b>${name}</b><span>${text}</span><span class="meta">${when}</span></li>`).join('')}</ul>
 </section>
 
+<section class="w">
+  <h2 class="hd">What I work with</h2>
+  <dl class="sk">${skills.map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join('')}</dl>
+</section>
+
 <section class="w" id="about">
   <div class="ab">
     <div class="bio"><h2 class="hd">About me</h2>${bio.map((text) => `<p>${text}</p>`).join('')}</div>
-    <div>${[...jobs, ['2016 to 2021', 'BSc in ICT', 'Mzuzu University']]
+    <div>${[...jobs, ['2016 to 2021', 'BSc in Information and Communication Technology', 'Mzuzu University']]
       .map(
-        ([when, title, where]) =>
-          `<div class="job"><p class="meta">${when}</p><div><h3>${title}</h3><p>${where}</p></div></div>`,
+        ([when, title, where, text]) =>
+          `<div class="job"><p class="meta">${when}</p><div><h3>${title}</h3><p>${where}</p>${text ? `<p class="jd">${text}</p>` : ''}</div></div>`,
       )
       .join('')}</div>
   </div>
@@ -330,7 +337,7 @@ const person = {
   '@type': 'Person',
   name: me.name,
   url: SITE,
-  jobTitle: 'Software engineer',
+  jobTitle: me.title,
   email: `mailto:${me.email}`,
   worksFor: { '@type': 'CollegeOrUniversity', name: me.org },
   address: { '@type': 'PostalAddress', addressLocality: 'Blantyre', addressCountry: 'MW' },
@@ -344,7 +351,7 @@ fs.writeFileSync(
     path: '',
     base: '',
     home: true,
-    title: `${me.name}, Software Engineer`,
+    title: `${me.name}, ${me.title}`,
     description:
       'I build the systems that replace the forms, the email threads and the spreadsheet nobody trusts. Approvals, records and sign-in. Based in Blantyre, Malawi.',
     body: homepage(),
